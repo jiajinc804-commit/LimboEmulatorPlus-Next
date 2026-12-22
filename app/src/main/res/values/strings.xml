@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Limbo Plus Next</string>
+    <string name="nav_machines">Machines</string>
+    <string name="nav_storage">Storage</string>
+    <string name="nav_downloads">Downloads</string>
+    <string name="nav_settings">Settings</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Limbo Plus Next</string>
+    <string name="nav_machines">虚拟机</string>
+    <string name="nav_storage">存储</string>
+    <string name="nav_downloads">下载</string>
+    <string name="nav_settings">设置</string>
+</resources>
