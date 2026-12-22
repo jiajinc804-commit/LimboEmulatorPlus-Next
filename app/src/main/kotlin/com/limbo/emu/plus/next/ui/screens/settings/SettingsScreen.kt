@@ -47,6 +47,7 @@ import kotlinx.coroutines.launch
 fun SettingsScreen(
     preferences: AppPreferences,
     settingsRepository: AppSettingsRepository,
+    nativeBridgeSummary: String,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -207,7 +208,7 @@ fun SettingsScreen(
                 Text(
                     text = "Application ID: ${BuildConfig.APPLICATION_ID}\n" +
                         "Target SDK: 36 · Min SDK: 26 · 16KB Page Size Ready\n" +
-                        "Backend Status: Simulated Preview Engine (Phase 1 MVP)\n" +
+                        "Native Bridge: $nativeBridgeSummary\n" +
                         "License: GNU GPL v2.0",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

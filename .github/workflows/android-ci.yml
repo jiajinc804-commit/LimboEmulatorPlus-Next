@@ -19,14 +19,23 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Install Android NDK r27.3 and CMake 3.31.6
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.3.13750724" "cmake;3.31.6"
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Run unit tests
         run: ./gradlew :core:qemu-engine:test :core:data:testDebugUnitTest --stacktrace
 
-      - name: Assemble Debug APK
+      - name: Assemble Debug APK (including 16KB native bridge)
         run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Verify 16KB ELF alignment of built native bridge
+        run: |
+          chmod +x native/scripts/verify_16kb_alignment.sh
+          ./native/scripts/verify_16kb_alignment.sh app/build/intermediates/merged_native_libs/debug/mergeDebugNativeLibs/out/lib
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4

@@ -13,9 +13,11 @@
 - [x] Unit tests for `QemuCommandBuilder`, `QmpProtocol`, `Qcow2Planner`, `SimulatedQemuEngine`, and `MachineConfigSerializer`.
 
 ## Phase 2 — Real QEMU 9.x/10.x Native Engine
-- [ ] Set up reproducible Docker/GitHub Actions cross-compilation for `libslirp`, `glib`, `pixman`, `SDL2/SDL3`, and QEMU.
-- [ ] Bundle 16KB-aligned `arm64-v8a` & `x86_64` shared libraries (Play Feature Delivery / per-arch split APKs for `arm`, `ppc`, `sparc`).
-- [ ] Connect `ContentResolver.openFileDescriptor` detached FDs to QEMU `/proc/self/fd/<N>`.
+- [x] Set up reproducible Docker/GitHub Actions cross-compilation scripts for `libffi`, `pixman`, `glib`, `libslirp`, `SDL2`, and QEMU 9.2 LTS (`native/scripts/`, `native/docker/Dockerfile`, `.github/workflows/native-qemu.yml`).
+- [x] Implement 16KB page-size aligned C++ JNI bridge (`liblimbo_next_bridge.so`) compiled automatically via CMake + NDK r27.3.
+- [x] Implement `SafFdManager` (`ContentResolver.openFileDescriptor` -> `/proc/self/fd/<N>`), `QmpSocketClient` (Android `LocalSocket`), and `AndroidNativeQemuEngine` with automatic preview fallback.
+- [x] Add `verify_16kb_alignment.sh` ELF `PT_LOAD` alignment verifier integrated into CI.
+- [ ] Run `native-qemu.yml` to produce and bundle 16KB-aligned `libqemu-system-*.so` binaries (Play Feature Delivery / per-arch split APKs for `arm`, `ppc`, `sparc`).
 - [ ] Real `qemu-img` JNI utility for on-device QCOW2 creation, resizing, and conversion.
 - [ ] Foreground Service with ongoing notification for background VM execution.
 

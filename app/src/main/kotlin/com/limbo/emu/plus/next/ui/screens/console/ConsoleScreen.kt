@@ -24,15 +24,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.KeyboardArrowLeft
-import androidx.compose.material.icons.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.RestartAlt
-import androidx.compose.material.icons.rounded.Send
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material.icons.rounded.TouchApp
@@ -436,8 +436,8 @@ private fun VirtualDpad(
     ) {
         DpadButton(Icons.Rounded.KeyboardArrowUp) { onKey("up") }
         Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
-            DpadButton(Icons.Rounded.KeyboardArrowLeft) { onKey("left") }
-            DpadButton(Icons.Rounded.KeyboardArrowRight) { onKey("right") }
+            DpadButton(Icons.AutoMirrored.Rounded.KeyboardArrowLeft) { onKey("left") }
+            DpadButton(Icons.AutoMirrored.Rounded.KeyboardArrowRight) { onKey("right") }
         }
         DpadButton(Icons.Rounded.KeyboardArrowDown) { onKey("down") }
     }
@@ -488,7 +488,7 @@ private fun QmpAndLogSheet(
                 modifier = Modifier.weight(1f),
             )
             IconButton(onClick = { onSendQmp(qmpInput) }) {
-                Icon(Icons.Rounded.Send, contentDescription = "Send QMP")
+                Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = "Send QMP")
             }
         }
         Spacer(Modifier.height(8.dp))

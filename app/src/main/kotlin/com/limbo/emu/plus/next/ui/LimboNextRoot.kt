@@ -171,6 +171,7 @@ fun LimboNextRoot(
                 SettingsScreen(
                     preferences = preferences,
                     settingsRepository = container.settingsRepository,
+                    nativeBridgeSummary = container.nativeBridgeSummary,
                 )
             }
 

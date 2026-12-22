@@ -8,20 +8,34 @@ plugins {
 android {
     namespace = "com.limbo.emu.plus.next"
     compileSdk = libs.versions.compileSdk.get().toInt()
+    ndkVersion = "27.3.13750724"
 
     defaultConfig {
         applicationId = "com.limbo.emu.plus.next"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 100
-        versionName = "3.0.0-alpha1"
+        versionCode = 101
+        versionName = "3.0.0-alpha2"
 
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
         }
 
+        externalNativeBuild {
+            cmake {
+                arguments += listOf("-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON")
+            }
+        }
+
         vectorDrawables {
             useSupportLibrary = true
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file("../native/CMakeLists.txt")
+            version = "3.31.6"
         }
     }
 
